@@ -77,17 +77,17 @@ export const learningResources: LearningResource[] = [
   },
 
   {
-    id: "html-css-mdn",
-    title: "HTML & CSS",
-    provider: "MDN",
-    type: "Guide",
-    level: "Beginner",
-    cost: "Free",
-    description:
-      "Build a strong foundation in modern web development.",
-    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development",
-    skills: ["HTML / CSS", "Web development"],
-  },
+  id: "mdn-your-first-website",
+  title: "Your First Website",
+  provider: "MDN",
+  type: "Guide",
+  level: "Beginner",
+  cost: "Free",
+  description:
+    "Learn the basics of HTML, CSS and JavaScript by building and publishing your first website.",
+  url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website",
+  skills: ["HTML / CSS", "Web development"],
+},
 
   {
     id: "linux-command-line",
@@ -104,14 +104,14 @@ export const learningResources: LearningResource[] = [
 
   {
     id: "owasp-top-ten",
-    title: "OWASP Top 10",
+    title: "OWASP Top 10: 2025",
     provider: "OWASP",
     type: "Guide",
     level: "Beginner",
     cost: "Free",
     description:
-      "Understand common web application security risks.",
-    url: "https://owasp.org/www-project-top-ten/",
+      "Learn about the most important security risks affecting modern web applications.",
+    url: "https://owasp.org/Top10/2025/",
     skills: ["Web security", "Security fundamentals"],
   },
 ];
