@@ -50,7 +50,7 @@ export default async function ResultsPage({
   return (
     <main className="min-h-screen overflow-hidden bg-[#07070a] text-white">
       {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute left-1/2 top-[-20rem] h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-white/[0.025] blur-3xl" />
         <div className="absolute bottom-[-18rem] right-[-10rem] h-[28rem] w-[28rem] rounded-full bg-white/[0.015] blur-3xl" />
       </div>

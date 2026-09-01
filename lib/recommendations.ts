@@ -28,6 +28,10 @@ export interface Recommendation {
   score: number;
   reasons: string[];
   resources: LearningResource[];
+  alternatives: {
+    career: CareerPath;
+    score: number;
+  }[];
 }
 
 export const careerPaths: CareerPath[] = [
@@ -605,49 +609,90 @@ export function getRecommendation(
     let score = 0;
     const reasons: string[] = [];
 
-    // Career goal is the strongest signal.
+    /*
+     * 1. CAREER GOAL
+     *
+     * This is the strongest signal because the user
+     * explicitly tells us where they want to go.
+     */
     if (answers.goal === career.title) {
-      score += 50;
+      score += 40;
 
       reasons.push(
         `Your career goal aligns directly with ${career.shortTitle}.`,
       );
     }
 
-    // Interests provide another strong signal.
+    /*
+     * 2. INTERESTS
+     *
+     * Interests tell us what type of work the user
+     * naturally wants to explore.
+     */
     const matchingInterests = answers.interests.filter((interest) =>
       career.interests.includes(interest),
     );
 
     if (matchingInterests.length > 0) {
-      score += matchingInterests.length * 20;
+      const interestScore = Math.min(
+        matchingInterests.length * 15,
+        30,
+      );
+
+      score += interestScore;
 
       reasons.push(
         `Your interest in ${matchingInterests.join(" and ")} supports this direction.`,
       );
     }
 
-    // Previous experience helps identify existing strengths.
+    /*
+     * 3. EXISTING EXPERIENCE
+     *
+     * Previous experience gives the recommendation
+     * information about the user's current foundation.
+     */
     const matchingExperience = answers.experience.filter((experience) =>
       career.relatedExperience.includes(experience),
     );
 
     if (matchingExperience.length > 0) {
-      score += matchingExperience.length * 10;
+      const experienceScore = Math.min(
+        matchingExperience.length * 10,
+        20,
+      );
+
+      score += experienceScore;
 
       reasons.push(
         `You already have experience with ${matchingExperience.join(", ")}.`,
       );
     }
 
-    // Small bonus for related keywords.
+    /*
+     * 4. RELATED KEYWORDS
+     *
+     * A smaller bonus for experience that is related
+     * to the career but isn't explicitly listed as
+     * related experience.
+     */
     const keywordMatches = answers.experience.filter((experience) =>
       career.keywords.includes(experience),
     );
 
-    if (keywordMatches.length > matchingExperience.length) {
-      score +=
-        (keywordMatches.length - matchingExperience.length) * 5;
+    const additionalKeywordMatches =
+      keywordMatches.filter(
+        (experience) =>
+          !matchingExperience.includes(experience),
+      );
+
+    if (additionalKeywordMatches.length > 0) {
+      const keywordScore = Math.min(
+        additionalKeywordMatches.length * 5,
+        10,
+      );
+
+      score += keywordScore;
     }
 
     return {
@@ -657,18 +702,37 @@ export function getRecommendation(
     };
   });
 
+  /*
+   * Highest-scoring career comes first.
+   */
   scored.sort((a, b) => b.score - a.score);
 
   const winner = scored[0];
 
+  /*
+   * The scoring system is intentionally capped at 100.
+   */
   const normalizedScore = Math.min(
-    98,
-    Math.max(55, winner.score),
+    100,
+    winner.score,
   );
 
+  /*
+   * Keep the next two strongest careers as
+   * alternative directions.
+   */
+  const alternatives = scored
+    .slice(1, 3)
+    .map((item) => ({
+      career: item.career,
+      score: Math.min(100, item.score),
+    }));
+
   return {
-  ...winner,
-  score: normalizedScore,
-  resources: getResourcesForSkills(winner.career.skills),
-};
+    career: winner.career,
+    score: normalizedScore,
+    reasons: winner.reasons,
+    resources: getResourcesForSkills(winner.career.skills),
+    alternatives,
+  };
 }
