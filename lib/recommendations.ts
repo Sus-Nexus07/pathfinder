@@ -1,4 +1,15 @@
 import type { AssessmentAnswers } from "@/components/assessment/assessment-shell";
+import {
+  getResourcesForSkills,
+  type LearningResource,
+} from "./resources";
+
+export interface RoadmapStep {
+  title: string;
+  description: string;
+  skills: string[];
+  outcome: string;
+}
 
 export interface CareerPath {
   id: string;
@@ -9,13 +20,14 @@ export interface CareerPath {
   keywords: string[];
   interests: string[];
   relatedExperience: string[];
-  roadmap: string[];
+  roadmap: RoadmapStep[];
 }
 
 export interface Recommendation {
   career: CareerPath;
   score: number;
   reasons: string[];
+  resources: LearningResource[];
 }
 
 export const careerPaths: CareerPath[] = [
@@ -46,12 +58,72 @@ export const careerPaths: CareerPath[] = [
       "HTML / CSS",
     ],
     roadmap: [
-      "Strengthen programming fundamentals",
-      "Learn Git and collaborative development",
-      "Choose a development path",
-      "Build real-world projects",
-      "Create a portfolio and prepare for jobs",
+  {
+    title: "Programming Foundations",
+    description:
+      "Build a strong foundation in programming concepts before specializing.",
+    skills: [
+      "Variables & control flow",
+      "Functions",
+      "Data structures",
+      "Problem solving",
     ],
+    outcome:
+      "Write small programs independently and solve basic programming problems.",
+  },
+  {
+    title: "Git & Collaboration",
+    description:
+      "Learn how developers track changes and collaborate on software projects.",
+    skills: [
+      "Git",
+      "GitHub",
+      "Branches",
+      "Pull requests",
+    ],
+    outcome:
+      "Work confidently with Git and contribute to collaborative projects.",
+  },
+  {
+    title: "Choose Your Development Path",
+    description:
+      "Explore an area such as frontend, backend or full-stack development.",
+    skills: [
+      "Web fundamentals",
+      "APIs",
+      "Databases",
+      "Development workflows",
+    ],
+    outcome:
+      "Choose a development specialization that matches your interests.",
+  },
+  {
+    title: "Build Real Projects",
+    description:
+      "Apply your knowledge by building useful software rather than only following tutorials.",
+    skills: [
+      "Project structure",
+      "APIs",
+      "Databases",
+      "Testing",
+    ],
+    outcome:
+      "Build several projects that demonstrate practical development skills.",
+  },
+  {
+    title: "Portfolio & Job Readiness",
+    description:
+      "Turn your projects and skills into a professional portfolio.",
+    skills: [
+      "Portfolio",
+      "Resume",
+      "Technical interviews",
+      "Open source",
+    ],
+    outcome:
+      "Have a portfolio that demonstrates your ability to build real software.",
+  },
+],
   },
 
   {
@@ -80,12 +152,72 @@ export const careerPaths: CareerPath[] = [
       "Programming",
     ],
     roadmap: [
-      "Build a strong Python foundation",
-      "Learn statistics and probability",
-      "Practice data analysis with real datasets",
-      "Learn SQL and data visualization",
-      "Build data projects for your portfolio",
+  {
+    title: "Python Foundations",
+    description:
+      "Learn Python well enough to work confidently with data and automation.",
+    skills: [
+      "Python",
+      "Functions",
+      "Data structures",
+      "Modules",
     ],
+    outcome:
+      "Write Python programs that manipulate and analyze basic data.",
+  },
+  {
+    title: "Statistics & Probability",
+    description:
+      "Build the statistical foundation needed to understand data properly.",
+    skills: [
+      "Probability",
+      "Descriptive statistics",
+      "Distributions",
+      "Hypothesis testing",
+    ],
+    outcome:
+      "Interpret datasets and communicate what the numbers actually mean.",
+  },
+  {
+    title: "Data Analysis",
+    description:
+      "Learn how to clean, explore and analyze real-world datasets.",
+    skills: [
+      "Pandas",
+      "NumPy",
+      "Data cleaning",
+      "Exploratory analysis",
+    ],
+    outcome:
+      "Take a messy dataset and turn it into meaningful insights.",
+  },
+  {
+    title: "SQL & Visualization",
+    description:
+      "Learn how to retrieve information from databases and communicate findings visually.",
+    skills: [
+      "SQL",
+      "Data visualization",
+      "Charts",
+      "Dashboards",
+    ],
+    outcome:
+      "Query datasets and communicate insights clearly through visualizations.",
+  },
+  {
+    title: "Data Projects",
+    description:
+      "Build projects using real datasets to demonstrate your analytical ability.",
+    skills: [
+      "Data storytelling",
+      "Portfolio projects",
+      "Documentation",
+      "Presentation",
+    ],
+    outcome:
+      "Create a portfolio showing how you use data to answer real questions.",
+  },
+],
   },
 
   {
@@ -118,12 +250,72 @@ export const careerPaths: CareerPath[] = [
       "Programming",
     ],
     roadmap: [
-      "Strengthen Python and programming",
-      "Learn mathematics and statistics",
-      "Build data analysis skills",
-      "Study machine learning fundamentals",
-      "Build and evaluate AI projects",
+  {
+    title: "Python & Programming",
+    description:
+      "Build a strong programming foundation before moving into machine learning.",
+    skills: [
+      "Python",
+      "Functions",
+      "Data structures",
+      "Object-oriented programming",
     ],
+    outcome:
+      "Build small Python applications without relying heavily on tutorials.",
+  },
+  {
+    title: "Mathematics & Statistics",
+    description:
+      "Learn the mathematical ideas that help you understand how machine learning models work.",
+    skills: [
+      "Probability",
+      "Statistics",
+      "Linear algebra",
+      "Basic calculus",
+    ],
+    outcome:
+      "Understand the mathematical intuition behind common ML techniques.",
+  },
+  {
+    title: "Data Analysis",
+    description:
+      "Learn how to clean, explore and understand real-world datasets.",
+    skills: [
+      "Pandas",
+      "NumPy",
+      "Data cleaning",
+      "Data visualization",
+    ],
+    outcome:
+      "Take a raw dataset and turn it into useful insights.",
+  },
+  {
+    title: "Machine Learning",
+    description:
+      "Learn the fundamentals of training, evaluating and improving machine learning models.",
+    skills: [
+      "Supervised learning",
+      "Unsupervised learning",
+      "Model evaluation",
+      "Scikit-learn",
+    ],
+    outcome:
+      "Train and evaluate your first useful machine learning models.",
+  },
+  {
+    title: "AI Projects",
+    description:
+      "Turn your knowledge into practical projects that demonstrate what you can actually build.",
+    skills: [
+      "Project planning",
+      "Model deployment",
+      "APIs",
+      "Git & GitHub",
+    ],
+    outcome:
+      "Create portfolio projects that demonstrate practical AI skills.",
+  },
+],
   },
 
   {
@@ -153,12 +345,72 @@ export const careerPaths: CareerPath[] = [
       "Programming",
     ],
     roadmap: [
-      "Learn networking fundamentals",
-      "Become comfortable with Linux",
-      "Study core security concepts",
-      "Practice web and system security",
-      "Build security projects and labs",
+  {
+    title: "Networking Foundations",
+    description:
+      "Understand how computers and networks communicate before studying security.",
+    skills: [
+      "TCP/IP",
+      "DNS",
+      "HTTP",
+      "Network fundamentals",
     ],
+    outcome:
+      "Understand how information moves across modern networks.",
+  },
+  {
+    title: "Linux & Systems",
+    description:
+      "Become comfortable working with Linux and understanding operating systems.",
+    skills: [
+      "Linux",
+      "Command line",
+      "Processes",
+      "Permissions",
+    ],
+    outcome:
+      "Navigate and manage Linux systems confidently.",
+  },
+  {
+    title: "Security Fundamentals",
+    description:
+      "Learn the principles behind protecting systems, applications and information.",
+    skills: [
+      "Authentication",
+      "Authorization",
+      "Encryption",
+      "Threat modeling",
+    ],
+    outcome:
+      "Recognize common security risks and understand how defenses work.",
+  },
+  {
+    title: "Security Practice",
+    description:
+      "Apply security concepts through controlled labs and safe testing environments.",
+    skills: [
+      "Web security",
+      "Vulnerability analysis",
+      "Security tools",
+      "Incident response",
+    ],
+    outcome:
+      "Identify and analyze common vulnerabilities in authorized environments.",
+  },
+  {
+    title: "Security Portfolio",
+    description:
+      "Document practical security work and build evidence of your skills.",
+    skills: [
+      "Security labs",
+      "Write-ups",
+      "Documentation",
+      "Certifications",
+    ],
+    outcome:
+      "Build a portfolio demonstrating practical cybersecurity knowledge.",
+  },
+],
   },
 
   {
@@ -186,12 +438,72 @@ export const careerPaths: CareerPath[] = [
       "Programming",
     ],
     roadmap: [
-      "Learn Linux and networking",
-      "Learn Git and collaboration workflows",
-      "Learn containers and Docker",
-      "Explore cloud infrastructure",
-      "Build CI/CD and deployment projects",
+  {
+    title: "Linux & Networking",
+    description:
+      "Build the system and networking knowledge required to work with infrastructure.",
+    skills: [
+      "Linux",
+      "Networking",
+      "Processes",
+      "Shell basics",
     ],
+    outcome:
+      "Work comfortably with Linux systems and understand basic networking.",
+  },
+  {
+    title: "Git & Development Workflows",
+    description:
+      "Learn how modern engineering teams manage and ship code.",
+    skills: [
+      "Git",
+      "GitHub",
+      "Branches",
+      "Collaboration",
+    ],
+    outcome:
+      "Use version control confidently in a development workflow.",
+  },
+  {
+    title: "Containers",
+    description:
+      "Learn how applications are packaged and run consistently across environments.",
+    skills: [
+      "Docker",
+      "Images",
+      "Containers",
+      "Docker Compose",
+    ],
+    outcome:
+      "Containerize an application and run it reliably.",
+  },
+  {
+    title: "Cloud Infrastructure",
+    description:
+      "Understand the building blocks of modern cloud environments.",
+    skills: [
+      "Cloud platforms",
+      "Compute",
+      "Storage",
+      "Networking",
+    ],
+    outcome:
+      "Deploy and manage basic applications in the cloud.",
+  },
+  {
+    title: "CI/CD & Deployment",
+    description:
+      "Automate testing and deployment so software can be delivered reliably.",
+    skills: [
+      "CI/CD",
+      "Automation",
+      "Deployment",
+      "Monitoring",
+    ],
+    outcome:
+      "Create a deployment pipeline for a real application.",
+  },
+],
   },
 
   {
@@ -217,12 +529,72 @@ export const careerPaths: CareerPath[] = [
       "UI / UX design",
     ],
     roadmap: [
-      "Learn design principles",
-      "Practice user research",
-      "Create wireframes and prototypes",
-      "Study interaction and visual design",
-      "Build a portfolio of case studies",
+  {
+    title: "Design Principles",
+    description:
+      "Learn the fundamentals that make interfaces clear, consistent and useful.",
+    skills: [
+      "Typography",
+      "Color",
+      "Layout",
+      "Visual hierarchy",
     ],
+    outcome:
+      "Create interfaces with a clear visual structure and purpose.",
+  },
+  {
+    title: "User Research",
+    description:
+      "Learn how to understand the people you are designing for.",
+    skills: [
+      "User interviews",
+      "Personas",
+      "User journeys",
+      "Problem definition",
+    ],
+    outcome:
+      "Identify real user problems instead of designing based only on assumptions.",
+  },
+  {
+    title: "Wireframes & Prototypes",
+    description:
+      "Turn ideas into interactive concepts that can be tested.",
+    skills: [
+      "Wireframing",
+      "Prototyping",
+      "User flows",
+      "Interaction design",
+    ],
+    outcome:
+      "Create prototypes that communicate how a product should work.",
+  },
+  {
+    title: "Usability Testing",
+    description:
+      "Learn how to evaluate designs and improve them using user feedback.",
+    skills: [
+      "Usability testing",
+      "Feedback",
+      "Iteration",
+      "Accessibility",
+    ],
+    outcome:
+      "Improve a design based on evidence from real users.",
+  },
+  {
+    title: "Design Portfolio",
+    description:
+      "Document your design process and present your strongest work.",
+    skills: [
+      "Case studies",
+      "Portfolio",
+      "Presentation",
+      "Design documentation",
+    ],
+    outcome:
+      "Have a portfolio that explains not only what you designed, but why.",
+  },
+],
   },
 ];
 
@@ -295,7 +667,8 @@ export function getRecommendation(
   );
 
   return {
-    ...winner,
-    score: normalizedScore,
-  };
+  ...winner,
+  score: normalizedScore,
+  resources: getResourcesForSkills(winner.career.skills),
+};
 }
