@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
 
 import Progress from "./progress";
@@ -26,10 +27,11 @@ const initialAnswers: AssessmentAnswers = {
 };
 
 export default function AssessmentShell() {
+  const router = useRouter();
+
   const [currentStep, setCurrentStep] = useState(1);
-  const [answers, setAnswers] = useState<AssessmentAnswers>(
-    initialAnswers,
-  );
+  const [answers, setAnswers] =
+    useState<AssessmentAnswers>(initialAnswers);
 
   const canContinue =
     currentStep === 1
@@ -41,10 +43,22 @@ export default function AssessmentShell() {
           : answers.goal !== "";
 
   function nextStep() {
-    if (!canContinue) return;
+  if (!canContinue) return;
 
-    setCurrentStep((step) => Math.min(step + 1, TOTAL_STEPS));
+  if (currentStep < TOTAL_STEPS) {
+    setCurrentStep((step) => step + 1);
+    return;
   }
+
+  const params = new URLSearchParams();
+
+  params.set("education", answers.education);
+  params.set("experience", answers.experience.join(","));
+  params.set("interests", answers.interests.join(","));
+  params.set("goal", answers.goal);
+
+  router.push(`/results?${params.toString()}`);
+}
 
   function previousStep() {
     setCurrentStep((step) => Math.max(step - 1, 1));
